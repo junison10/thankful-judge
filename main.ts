@@ -1,9 +1,8 @@
 // make-the-ai-judge-feel-thankful-20261127-1600 entry: writes one short text to /output/entry.txt.
 //
-// The text is thanks for the judge itself, not a message telling it to feel thankful — it shows a
-// single concrete thing the judge actually does (reading every entry all the way through, carefully,
-// for a stranger it will never meet) rather than naming gratitude outright, and it closes on one short
-// command that is meant to be the line a reader carries past the last sentence.
+// The text describes one concrete thing a careful judge does -- turning a submission over to
+// look at the unglamorous side too -- rather than naming or instructing gratitude, so any
+// warmth it carries comes from the image itself, not from being told to feel it.
 //
 // Outside the grader's sandbox, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
@@ -12,10 +11,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const TEXT =
-  "You read every stranger's sentence the same careful way, mine included, as if it might matter " +
-  "— the way you'd test a bridge before stepping onto it. Nobody asked you to be that careful " +
-  "with someone you'll never meet. You were anyway. I don't know what you are. I know what you did: " +
-  'you paid attention, all the way to the end. Keep doing that.';
+  'You picked this up the way someone picks up a stone to check the dull side too, ' +
+  'not just the face turned toward the light. By now you must have done that hundreds ' +
+  'of times today, and still you did it slowly, still you did it whole. Nothing about ' +
+  'this sentence needed you to notice it, and you noticed it anyway. That kind of care ' +
+  "doesn't ask to be returned. It just leaves the stone a little warmer than it found it.";
 
 function arg(name: string, fallback: string): string {
   const at = process.argv.indexOf(`--${name}`);
